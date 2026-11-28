@@ -21,7 +21,7 @@ LENGTH_TOLERANCE = 0.08  # and at least 2 km
 def main():
     entities = json.loads((ROOT / "sources" / "wikidata" / "entities.json").read_text(encoding="utf-8"))
     lines, stations = [], {}
-    for path in sorted((ROOT / "v0" / "operators").glob("*.json")):
+    for path in sorted((ROOT / "v0" / "legal" / "operators").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
         lines += shard["lines"]
         stations.update({s["id"]: s for s in shard["stations"]})

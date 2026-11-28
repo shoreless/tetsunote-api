@@ -679,3 +679,74 @@ jr-hokkaido.sekisho,h100,,active,,draft
 jr-hokkaido.sekisho,kiha-40,,retiring,,draft
 jr-hokkaido.nemuro,h100,,active,,draft
 jr-hokkaido.nemuro,kiha-40,,retiring,,draft
+svc.jr-east.yamanote,e235,,active,,draft
+svc.jr-east.yamanote,e231,ordinary,retired,,draft
+svc.jr-east.yamanote,205,,retired,,draft
+svc.jr-east.yamanote,103,,retired,,draft
+svc.jr-east.keihin-tohoku,e233,,active,,draft
+svc.jr-east.keihin-tohoku,209,,retired,,draft
+svc.jr-east.keihin-tohoku,103,,retired,,draft
+svc.jr-east.saikyo,e233,,active,,draft
+svc.jr-east.saikyo,sotetsu-12000,,active,,draft
+svc.jr-east.saikyo,twr-70-000,,retiring,,draft
+svc.jr-east.saikyo,205,,retired,,draft
+svc.jr-east.shonan-shinjuku,e231,ordinary green,active,,draft
+svc.jr-east.shonan-shinjuku,e233,ordinary green,active,,draft
+svc.jr-east.shonan-shinjuku,e259,,active,,draft
+svc.jr-east.shonan-shinjuku,tobu-100,,active,,draft
+svc.jr-east.shonan-shinjuku,253,,retiring,,draft
+svc.jr-east.ueno-tokyo,e231,ordinary green,active,,draft
+svc.jr-east.ueno-tokyo,e233,ordinary green,active,,draft
+svc.jr-east.ueno-tokyo,e531,,active,,draft
+svc.jr-east.ueno-tokyo,e657,,active,,draft
+svc.jr-east.ueno-tokyo,e257,,active,,draft
+svc.jr-east.ueno-tokyo,e261,,active,,draft
+svc.jr-east.ueno-tokyo,285,,active,,draft
+svc.jr-east.ueno-tokyo,185,,retired,,draft
+svc.jr-east.ueno-tokyo,211,ordinary green,retired,,draft
+svc.jr-east.chuo-rapid,e233,ordinary green,active,,draft
+svc.jr-east.chuo-rapid,e353,,active,,draft
+svc.jr-east.chuo-rapid,e257,,retired,,draft
+svc.jr-east.chuo-rapid,e351,,retired,,draft
+svc.jr-east.chuo-rapid,201,,retired,,draft
+svc.jr-east.chuo-sobu,e231,,active,,draft
+svc.jr-east.chuo-sobu,tokyo-metro-05,,active,,draft
+svc.jr-east.chuo-sobu,tokyo-metro-15000,,active,,draft
+svc.jr-east.chuo-sobu,toyo-rapid-2000,,active,,draft
+svc.jr-east.chuo-sobu,209,,retired,,draft
+svc.jr-east.chuo-sobu,201,,retired,,draft
+svc.jr-east.chuo-sobu,103,,retired,,draft
+svc.jr-east.yokosuka-sobu,e235,ordinary green,active,,draft
+svc.jr-east.yokosuka-sobu,e259,,active,,draft
+svc.jr-east.yokosuka-sobu,e257,,active,,draft
+svc.jr-east.yokosuka-sobu,255,,retiring,,draft
+svc.jr-east.yokosuka-sobu,e217,,retired,,draft
+svc.jr-east.yokosuka-sobu,113,ordinary green,retired,,draft
+svc.jr-east.yokosuka-sobu,253,,retired,,draft
+svc.jr-east.joban-rapid,e231,,active,,draft
+svc.jr-east.joban-rapid,103,,retired,,draft
+svc.jr-east.joban-local,e233,,active,,draft
+svc.jr-east.joban-local,tokyo-metro-16000,,active,,draft
+svc.jr-east.joban-local,odakyu-4000,,active,,draft
+svc.jr-east.joban-local,203,,retired,,draft
+svc.jr-east.utsunomiya,e231,ordinary green,active,,draft
+svc.jr-east.utsunomiya,e233,ordinary green,active,,draft
+svc.jr-east.utsunomiya,e131,,active,,draft
+svc.jr-east.utsunomiya,tobu-100,,active,,draft
+svc.jr-east.utsunomiya,253,,retiring,,draft
+svc.jr-east.utsunomiya,211,ordinary green,retired,,draft
+svc.jr-east.utsunomiya,115,ordinary green,retired,,draft
+svc.jr-east.utsunomiya,205,,retired,,draft
+svc.jr-east.takasaki,e231,ordinary green,active,,draft
+svc.jr-east.takasaki,e233,ordinary green,active,,draft
+svc.jr-east.takasaki,e257,,active,,draft
+svc.jr-east.takasaki,211,ordinary green,retired,,draft
+svc.jr-east.takasaki,115,ordinary green,retired,,draft
+svc.jr-east.takasaki,651,,retired,,draft
+svc.jr-east.takasaki,185,,retired,,draft
+svc.jr-east.musashino,e231,,active,,draft
+svc.jr-east.musashino,209,,active,,draft
+svc.jr-east.keiyo,e233,,active,,draft
+svc.jr-east.keiyo,e257,,active,,draft
+svc.jr-east.keiyo,205,,retired,,draft
+svc.jr-east.keiyo,201,,retired,,draft

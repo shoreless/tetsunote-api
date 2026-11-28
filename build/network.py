@@ -3,11 +3,11 @@
     uv run build/network.py
 
 Each legal line (operator + registered line name) becomes a graph whose nodes are stations and
-whose edges are segments: the track between two adjacent stations, with its length in km.
+whose edges are segments: the track between two adjacent stations, with its length in km. That legal
+network is kept in v0/legal/; v0/ serves the commuter services as lines instead (service_lines.py).
 """
 
 import csv
-import hashlib
 import json
 import re
 import sys
@@ -33,6 +33,7 @@ import places
 import wikipedia
 import series as rolling_stock
 import services
+import service_lines
 from names import LineNames, Names, ascii_name, line_slug_en
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -244,30 +245,6 @@ def orient(geom, a_point):
     return LineString(coords)
 
 
-def routes_of(g):
-    """Ordered station runs between line ends and branch points."""
-    simple = nx.Graph(g)
-    ends = [n for n in simple.nodes if simple.degree(n) != 2]
-    seen, runs = set(), []
-    for start in ends or list(simple.nodes)[:1]:
-        for nxt in simple.neighbors(start):
-            if frozenset((start, nxt)) in seen:
-                continue
-            run, prev, cur = [start], start, nxt
-            seen.add(frozenset((start, nxt)))
-            while True:
-                run.append(cur)
-                if cur in ends or cur == start:
-                    break
-                step = [x for x in simple.neighbors(cur) if x != prev]
-                if not step:
-                    break
-                prev, cur = cur, step[0]
-                seen.add(frozenset((prev, cur)))
-            runs.append(run)
-    return runs
-
-
 def name_lines(shard, line_names, report):
     """Give each line its English name and colour, and an id made from the English name."""
     op = shard["operator"]
@@ -382,7 +359,7 @@ def main():
             "colour": None,
             "km": round(sum(s["km"] for s in segments), 2),
             "km_source": "geometry",
-            "routes": routes_of(g),
+            "routes": borrow.routes_of(g),
             "junctions": [
                 {"id": j, "point": [round(c, 5) for c in to_deg.transform(*points[j].coords[0])]}
                 for j in sorted(n for n in g.nodes if "#" in n)
@@ -427,7 +404,10 @@ def main():
     manual.apply(shards, names, stations_path, report)
 
     line_ids = {line["id"] for shard in shards.values() for line in shard["lines"]}
-    all_series, series_by_line, seat_classes = rolling_stock.load(line_ids, report)
+    # Rows of data/line_series.csv may name a service: its trains once it is a line (service_lines.py).
+    with open(ROOT / "data" / "services.csv", encoding="utf-8") as f:
+        service_ids = {row["id"] for row in csv.DictReader(f)}
+    all_series, series_by_line, seat_classes = rolling_stock.load(line_ids | service_ids, report)
     facts.build(all_series, report)
     articles = wikipedia.build(all_series, "series")
     all_lines = [line for shard in shards.values() for line in shard["lines"]]
@@ -447,51 +427,21 @@ def main():
     for series_id, line_id in sorted(line_pictures.keys() - listed):
         report.append(f"data/train_images.csv: {series_id} has an image for {line_id} but is not listed on it")
 
-    services_doc = services.build(shards, report)
+    previous = service_lines.LEGAL / "services.json"
+    services_doc = services.build(shards, report, json.loads(previous.read_text(encoding="utf-8")) if previous.exists() else None)
     # Station numbers from the stations' infoboxes, on the lines and services they number.
     station_numbers.build(shards, services_doc["services"], report)
 
-    (OUT / "operators").mkdir(parents=True, exist_ok=True)
-    listing = []
-    for op_id, shard in sorted(shards.items()):
-        body = {
-            "version": 0,
-            "languages": ["en", "ja"],
-            "source": RELEASE,
-            "attribution": ATTRIBUTION,
-            "operator": shard["operator"],
-            "lines": sorted(shard["lines"], key=lambda l: l["id"]),
-            "stations": [shard["stations"][k] for k in sorted(shard["stations"])],
-        }
-        text = json.dumps(body, ensure_ascii=False, separators=(",", ":"))
-        path = f"operators/{op_id}.json"
-        (OUT / path).write_text(text, encoding="utf-8")
-        listing.append({
-            "path": path,
-            "operator": op_id,
-            "name": shard["operator"]["name"],
-            "lines": len(body["lines"]),
-            "stations": len(body["stations"]),
-            "bytes": len(text.encode()),
-            "sha256": hashlib.sha256(text.encode()).hexdigest(),
-        })
+    # The legal network is kept in v0/legal/; v0/ serves services as lines (service_lines.py).
+    header = {"version": 0, "languages": ["en", "ja"], "source": RELEASE, "attribution": ATTRIBUTION}
+    service_lines.write_shards(shards, header, service_lines.LEGAL / "operators")
+    service_lines.write_doc("services.json", services_doc, service_lines.LEGAL)
 
-    published = {s["path"] for s in listing}
-    for stale in (OUT / "operators").glob("*.json"):
-        if f"operators/{stale.name}" not in published:
-            stale.unlink()
-
-    files = []
     series_text = json.dumps(
         {"version": 0, "languages": ["en", "ja"], "seat_classes": seat_classes, "series": all_series},
         ensure_ascii=False, separators=(",", ":"),
     )
     (OUT / "series.json").write_text(series_text, encoding="utf-8")
-    files.append({
-        "path": "series.json",
-        "bytes": len(series_text.encode()),
-        "sha256": hashlib.sha256(series_text.encode()).hexdigest(),
-    })
 
     # Places for railway fans, with their photos and Wikipedia openings.
     all_stations = [st for shard in shards.values() for st in shard["stations"].values()]
@@ -567,37 +517,11 @@ def main():
     for name, doc in (
         ("series_wikipedia.json", articles), ("lines_wikipedia.json", line_articles),
         ("places.json", places_doc), ("places_wikipedia.json", place_articles),
-        ("services.json", services_doc), ("mascots.json", mascots_doc), ("lore.json", lore_doc),
+        ("mascots.json", mascots_doc), ("lore.json", lore_doc),
     ):
-        doc_text = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
-        (OUT / name).write_text(doc_text, encoding="utf-8")
-        files.append({
-            "path": name,
-            "bytes": len(doc_text.encode()),
-            "sha256": hashlib.sha256(doc_text.encode()).hexdigest(),
-        })
+        service_lines.write_doc(name, doc)
 
-    for picture in (sorted(train_images.OUT.glob("*.webp")) + sorted((OUT / "places").glob("*.webp"))
-                    + sorted((OUT / "mascots").glob("*.webp"))):
-        data = picture.read_bytes()
-        files.append({
-            "path": f"{picture.parent.name}/{picture.name}",
-            "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
-        })
-
-    hashes = [s["sha256"] for s in listing + files]
-    revision = hashlib.sha256("".join(hashes).encode()).hexdigest()[:12]
-    manifest = {
-        "version": 0,
-        "revision": revision,
-        "languages": ["en", "ja"],
-        "source": RELEASE,
-        "attribution": ATTRIBUTION,
-        "shards": listing,
-        "files": files,
-    }
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    listing = service_lines.publish(shards, header, services_doc, series_by_line, report)
     (ROOT / "build" / "report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
 
     lines = sum(s["lines"] for s in listing)

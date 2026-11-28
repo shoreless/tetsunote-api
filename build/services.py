@@ -14,6 +14,8 @@ every station on it, as does a service with no article.
 
 data/through.csv lists where trains of one line run on into another without the rider changing,
 like 東西線 into 中央線 at 中野. The app treats a ride on either as able to carry on into the other.
+Its `service_a` and `service_b` name the service a side's trains are, for when services become lines
+(build/service_lines.py): 東西線 runs into 中央・総武線各駅停車, not 中央線快速.
 
 Written to v0/services.json.
 """
@@ -22,6 +24,7 @@ import csv
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -111,16 +114,38 @@ def wikidata(ids):
     return cache
 
 
-def build(shards, report):
+def station_on(shards, line_id, name, where):
+    """The station called `name` on a legal line, by its track."""
+    shard, line = next((sh, l) for sh in shards.values() for l in sh["lines"] if l["id"] == line_id)
+    ends = {x for seg in line["segments"] for x in (seg["from"], seg["to"])}
+    found = [s for s in shard["stations"].values() if s["id"] in ends and norm(s["name"]["ja"]) == norm(name)]
+    if len(found) != 1:
+        raise SystemExit(f"{where}: {name} is {'not' if not found else 'more than once'} on {line_id}")
+    return found[0]
+
+
+def build(shards, report, previous=None):
+    """The services along the legal lines. `previous`, a services document published before, gives the
+    stops of sections whose Wikipedia article can't be fetched (rate limits), and the build says so."""
     lines = {line["id"]: (shard, line) for shard in shards.values() for line in shard["lines"]}
+    before = {(svc["id"], sec["line"], sec["from"], sec["to"]): sec["stops"]
+              for svc in (previous or {}).get("services", []) for sec in svc["sections"]}
+    unreachable = set()
+
+    def table_of(title):
+        if title in unreachable:
+            return None
+        try:
+            return served(title)
+        except urllib.error.HTTPError as e:
+            if not previous:
+                raise
+            unreachable.add(title)
+            report.append(f"services: ja:{title} could not be fetched ({e.code}); its stops are the ones published before")
+            return None
 
     def on_line(line_id, name, where):
-        shard, line = lines[line_id]
-        ends = {x for seg in line["segments"] for x in (seg["from"], seg["to"])}
-        found = [s for s in shard["stations"].values() if s["id"] in ends and norm(s["name"]["ja"]) == norm(name)]
-        if len(found) != 1:
-            raise SystemExit(f"{where}: {name} is {'not' if not found else 'more than once'} on {line_id}")
-        return found[0]
+        return station_on(shards, line_id, name, where)
 
     rows = list(csv.DictReader((ROOT / "data" / "services.csv").open(encoding="utf-8")))
     facts = wikidata([r["wikidata"] for r in rows])
@@ -133,8 +158,8 @@ def build(shards, report):
         where = f"data/services.csv {row['id']}"
         if row["id"] not in sections:
             raise SystemExit(f"{where}: no sections")
-        stops_named = served(row["wikipedia_ja"]) if row["wikipedia_ja"] else None
-        if row["wikipedia_ja"] and stops_named is None:
+        stops_named = table_of(row["wikipedia_ja"]) if row["wikipedia_ja"] else None
+        if row["wikipedia_ja"] and stops_named is None and row["wikipedia_ja"] not in unreachable:
             report.append(f"services: {row['id']}: no station table in ja:{row['wikipedia_ja']}; every station counts as a stop")
         out_sections, on_path = [], set()
         for n, section in sections[row["id"]]:
@@ -155,8 +180,14 @@ def build(shards, report):
             on_path |= {norm(x) for x in names}
             # Stops: every station, a list of names, or the stations the article (the section's own, if
             # it names one, else the service's) marks as served.
-            table = served(section["wikipedia_ja"]) if section.get("wikipedia_ja") else stops_named
-            if section["stops"] == "all" or (not section["stops"] and table is None):
+            title = section.get("wikipedia_ja") or row["wikipedia_ja"]
+            table = table_of(section["wikipedia_ja"]) if section.get("wikipedia_ja") else stops_named
+            old_stops = before.get((row["id"], section["line"], order[0], order[-1]))
+            if not section["stops"] and table is None and title in unreachable:
+                if old_stops is None:
+                    raise SystemExit(f"{here}: ja:{title} could not be fetched and no stops were published before")
+                stops = old_stops
+            elif section["stops"] == "all" or (not section["stops"] and table is None):
                 stops = order
             elif section["stops"]:
                 wanted = {norm(x) for x in section["stops"].split()}
@@ -196,6 +227,10 @@ def build(shards, report):
         for key in ("line_a", "line_b"):
             if row[key] not in lines:
                 raise SystemExit(f"{here}: unknown line {row[key]}")
+        # A row from a line to itself joins a service to what is left of the legal line it runs over
+        # (中央線快速 to 中央本線 at 高尾); it means something only once services are lines (service_lines.py).
+        if row["line_a"] == row["line_b"]:
+            continue
         a = on_line(row["line_a"], row["station"], here)
         b = on_line(row["line_b"], row["station"], here)
         if a["group"] != b["group"]:

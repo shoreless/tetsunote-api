@@ -12,6 +12,7 @@ svc.jr-east.joban-local,常磐線各駅停車,Jōban Line (Local),commuter,Q5365
 svc.jr-east.utsunomiya,宇都宮線,Utsunomiya Line,commuter,Q1144130,宇都宮線,,,,,東北本線 上野–黒磯
 svc.jr-east.takasaki,高崎線,Takasaki Line,commuter,Q1346657,高崎線,,,,,Trains run from 上野 over 東北本線 to 大宮
 svc.jr-east.musashino,武蔵野線,Musashino Line,commuter,Q1191671,武蔵野線,,,,,On to 京葉線 at 西船橋
+svc.jr-east.keiyo,京葉線,Keiyō Line,commuter,Q741145,京葉線,,,,DC143C,"東京–蘇我, and 市川塩浜–西船橋"
 svc.tokaido-sanyo,東海道・山陽新幹線,Tōkaidō–San'yō Shinkansen,shinkansen,,,のぞみ・ひかり・こだま,Nozomi · Hikari · Kodama,,0072BA,
 svc.sanyo-kyushu,山陽・九州新幹線,San'yō–Kyūshū Shinkansen,shinkansen,,,みずほ・さくら,Mizuho · Sakura,,0073BC,
 svc.tohoku-hokkaido,東北・北海道新幹線,Tōhoku–Hokkaidō Shinkansen,shinkansen,,,はやぶさ・はやて・やまびこ・なすの,Hayabusa · Hayate · Yamabiko · Nasuno,,008000,

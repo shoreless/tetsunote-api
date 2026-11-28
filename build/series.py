@@ -99,6 +99,15 @@ def load(line_ids, report):
                 "checked": row["checked"] or None, "source": row["source"] or None,
             }
 
+    return [series[k] for k in sorted(series)], line_trains(series, line_ids, known, report), classes
+
+
+def line_trains(series, line_ids, known, report):
+    """{line id: [{"id", "classes", "status"}]} from data/line_series.csv, for the lines given.
+
+    A row may name a service (svc.jr-east.saikyo) instead of a legal line: the trains of that service's
+    line once services are lines (build/service_lines.py).
+    """
     by_line = {}
     with open(ROOT / "data" / "line_series.csv", encoding="utf-8") as f:
         for n, row in enumerate(csv.DictReader(f), start=2):
@@ -118,4 +127,4 @@ def load(line_ids, report):
     order = {"active": 0, "retiring": 1, "retired": 2}
     for items in by_line.values():
         items.sort(key=lambda s: order[s["status"]])
-    return [series[k] for k in sorted(series)], by_line, classes
+    return by_line

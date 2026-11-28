@@ -13,7 +13,8 @@ Nothing is published yet. The first release will cover the Tokyo region.
 | Path | What it holds |
 | --- | --- |
 | `v0/manifest.json` | Every shard with its hash and version, so apps download only what changed |
-| `v0/operators/{id}.json` | One operator's lines, stations and segments (adjacent-station pieces of line with operating km and geometry). Lines also carry `facts` (opened, length, top speed, gauge, electrification), a `description` and `links` from Wikidata; these describe the Wikidata line, which can be a whole route where ours is a legal line |
+| `v0/operators/{id}.json` | One operator's lines, stations and segments (pieces of line between adjacent stations, with km and geometry). Lines are the ones people ride: a commuter service such as 埼京線 or 湘南新宿ライン is a line of its own, with its stops as its stations, and lists the legal lines it runs over in `legal_lines`. A legal line keeps only the track no such service runs over (中央線 beyond 高尾). Lines also carry `facts` (opened, length, top speed, gauge, electrification), a `description` and `links` from Wikidata; these describe the Wikidata line, which can be a whole route where ours is part of one |
+| `v0/legal/` | The same network as the law files it (路線): `operators/` with every legal line whole, and `services.json` with the services as sections along them. Not in the manifest; kept for reference and audits |
 | `v0/lines_wikipedia.json` | The opening of each line's Japanese and English Wikipedia article, shortened, under CC BY-SA 4.0 like `series_wikipedia.json` |
 | `v0/series.json` | Train models (E235 series, N700S…) with operators, kind and status (active, retiring, retired). Where known: `facts` (entered service, retired, top speed, car length, number built, manufacturers), a one-line `description` and `links` from Wikidata, what it `replaces` and was `replaced_by`, and a short bilingual `about` of our own (marked `draft` until checked). Each line lists the models that run or ran on it in `series`, with a status for that line. A model with a picture has `image`: `url` and `thumb` (WebP, relative to `v0/`), size, `generated` (true for AI illustrations, which apps should label) and `credit`. A picture in the livery of particular lines is given only on those lines, as `image` on the model's entry in that line's `series`; prefer it over the model's own `image` |
 | `v0/series_wikipedia.json` | The opening of each model's Japanese and English Wikipedia article, shortened. **Licensed CC BY-SA 4.0**, unlike the rest of this data; each entry links to its article. Apps showing it should credit Wikipedia and link the article |
@@ -22,7 +23,7 @@ Nothing is published yet. The first release will cover the Tokyo region.
 | `v0/places_wikipedia.json` | The opening of each place's Wikipedia article, under CC BY-SA 4.0 |
 | `v0/mascots.json` | Mascots and characters of lines and trains: operator and line mascots (とぶっち, カンセンジャー), station idols and characters (STATION IDOL LATCH! on the 山手線, やなせたかし's on ごめん・なはり線), animal stationmasters (たま at 貴志), and Shinkalion robots and Zairiners. Each has `kind`, `name` (ja, en, reading), the `lines`, `stations` and `series` it belongs to, `status` (active, retired, in-memoriam), `since`/`until`, a short `note` in our own words, and `links` (official site, Wikipedia). Only real animals have an `image`, a free Commons photo with its credit; character art belongs to its owners, so apps should link to it |
 | `v0/lore.json` | Legends and lucky things: lucky trains (spotting Dr Yellow is said to bring happiness; 都電's one yellow car), charms on board (heart-shaped straps), name origins (こまち after 小野小町), and stations whose tickets are charms (学 for exams, 銭函 for money). Each has `kind`, `title`, the `lines`, `stations` and `series` it belongs to, `status` (active or past, as for tickets no longer sold), a `note` in our own words and a Wikipedia `link` |
-| `v0/services.json` | Services (運転系統): the trains riders board, where they differ from the legal lines, such as 中央線快速 and 中央・総武線各駅停車 on the one 中央線, or 湘南新宿ライン over three lines, and the shinkansen that run through from one line to the next. Each has `name`, `kind`, `colour`, `trains` (the train names, for shinkansen), `series` (the train models of a service that has its own, like スペーシアX) and `sections`: a `line` with the `segments` it runs over and the stations it `stops` at. `through` lists where one line's trains run on into another (東西線 into 中央線 at 中野), with the station on each |
+| `v0/services.json` | Services that run over more than one line and aren't lines themselves: the shinkansen that run through from one line to the next, and limited expresses with their own trains. Each has `name`, `kind`, `colour`, `trains` (the train names, for shinkansen), `series` (the train models of a service that has its own, like スペーシアX) and `sections`: a `line` with the `segments` it runs over and the stations it `stops` at. `through` lists where one line's trains run on into another (東西線 into 中央・総武線各駅停車 at 中野, 埼京線 into りんかい線 at 大崎), with the station on each |
 | `v0/events.json` | Depot open days, festivals, farewell runs and stamp rallies, with `starts` and `ends` |
 
 Every text field a reader might see is given in both languages as `{"en": "…", "ja": "…"}`.
@@ -30,8 +31,8 @@ Station English names use Hepburn with macrons (Ōtemachi); each station also ca
 (Otemachi), as most station signs show it and people type it, and a kana `reading` (おおてまち).
 Where a station has station numbers, `numbers` lists them: `code` (JY13), `prefix` (JY) and
 `number` (13), the sign's `colour` and `shape` (square, round-square, circle), and the `line` and
-`service` each one numbers (池袋's JA12 is 埼京線, a service on our 山手線 and 赤羽線). A number
-matched to no line of ours has `line` null. Numbers come from each station's infobox on Japanese
+`service` each one numbers (池袋's JA12 is on 埼京線). A number matched to no line of ours has
+`line` null. Numbers come from each station's infobox on Japanese
 Wikipedia.
 Every record has a stable id, names its `source`, and carries a `checked` date: when someone last
 confirmed it.
@@ -44,6 +45,7 @@ confirmed it.
 | `data/` | Curated records: places, events, eki stamps, tetsuin railways, train models, and train pictures in `data/trains/` (listed in `data/train_images.csv`). Edited by pull request |
 | `build/` | Scripts that turn `sources/` and `data/` into `v0/` |
 | `v0/` | The published output. Never edited by hand |
+| `v0/legal/` | The legal network the build makes first, before services become lines |
 
 ## Building
 
@@ -77,8 +79,19 @@ lines may differ from passenger service names. Coastline and dependency attribut
 uv run build/network.py
 ```
 
-This downloads 国土数値情報 N02 into `sources/` if it is missing, then writes `v0/operators/` and
-`v0/manifest.json`. Anything the build could not resolve, such as a junction away from any
+This downloads 国土数値情報 N02 into `sources/` if it is missing, then writes the legal network to
+`v0/legal/`, turns its commuter services into lines, and writes `v0/operators/` and
+`v0/manifest.json`. To redo only that last step after editing the services, through-running or
+trains in `data/`:
+
+```
+uv run build/service_lines.py
+```
+
+It reads `v0/legal/operators/`, rebuilds `v0/legal/services.json` and writes what `v0/` serves.
+Where Wikipedia or Wikidata won't answer (rate limits), stops come from the last
+`v0/legal/services.json` and a new line's facts from the legal line of the same Wikidata item;
+`build/report.txt` says when it did. Anything the build could not resolve, such as a junction away from any
 station, is listed in `build/report.txt`.
 
 ## Checking the network
@@ -92,7 +105,10 @@ honest:
   lines through waypoint stations, so it follows the branch its trains use; the build fails if a
   section doesn't follow its line. The stops are the stations on those sections that the service's
   Japanese Wikipedia station table (駅一覧) lists as served (facts only), unless a section lists them
-  or says `all`. `data/through.csv` gives the through-running between lines.
+  or says `all`. `data/through.csv` gives the through-running between lines; its `service_a` and
+  `service_b` name the service each side's trains are, once services are lines. Every commuter
+  service becomes a line (`build/service_lines.py`); its trains are the rows of
+  `data/line_series.csv` that name the service.
 - `data/mascots.csv` lists the mascots and characters, and `data/lore.csv` the legends, drafted from Japanese Wikipedia's lists (facts
   only) and checked by hand. Rows name an operator and optionally lines, stations and train models;
   the build fails on any it doesn't know.
@@ -105,7 +121,7 @@ honest:
   fares and noritsubushi count by (for shinkansen it follows the parallel conventional line).
 - `data/track.geojson` holds passenger track N02 lacks, drawn by hand: the link that takes Sangi Line
   trains to Kintetsu-Tomida.
-- `uv run build/audit.py` compares every line with Wikidata (our length against Wikidata's, and each
+- `uv run build/audit.py` compares every legal line in `v0/legal/` with Wikidata (our length against Wikidata's, and each
   terminus Wikidata names against our stations) and with the official 営業キロ. It writes `build/audit.txt`. Most differences are
   expected (closed sections, a service drawn where we keep the legal line, planned extensions), so
   the list is read, not applied.
