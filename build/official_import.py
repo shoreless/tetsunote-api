@@ -90,7 +90,7 @@ def station(name):
 
 def main():
     lines, stations, l_operator = [], {}, {}
-    for path in sorted((ROOT / "v0" / "operators").glob("*.json")):
+    for path in sorted((ROOT / "v0" / "legal" / "operators").glob("*.json")):
         shard = json.loads(path.read_text(encoding="utf-8"))
         lines += shard["lines"]
         l_operator.update({l["id"]: shard["operator"]["legal_name"] for l in shard["lines"]})

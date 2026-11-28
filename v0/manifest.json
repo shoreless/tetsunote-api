@@ -1,6 +1,6 @@
 {
  "version": 0,
- "revision": "e2a2013a5426",
+ "revision": "d9a6d42f1c3a",
  "languages": [
   "en",
   "ja"
@@ -699,10 +699,10 @@
     "en": "JR East",
     "ja": "JR東日本"
    },
-   "lines": 69,
-   "stations": 1768,
-   "bytes": 1269799,
-   "sha256": "ec452569e148d5c0854a6167e74226147109ced25c0b2c66bf4d619820a6d3b9"
+   "lines": 75,
+   "stations": 1960,
+   "bytes": 1409023,
+   "sha256": "fdb58bc7cc7e9c5e1af027102d0f689812412dbf87edd59fa28d78c395a21747"
   },
   {
    "path": "operators/jr-hokkaido.json",
@@ -857,8 +857,8 @@
    },
    "lines": 6,
    "stations": 74,
-   "bytes": 47745,
-   "sha256": "dbef5fb400c03ee8c872a2b6180477f45132fc21278842aa5077f6e6c32f8976"
+   "bytes": 47631,
+   "sha256": "a637a12d16e4402d0efe61b246fb3ea5a00449697eb60ef374135b70e61315dc"
   },
   {
    "path": "operators/keisei.json",
@@ -1329,18 +1329,6 @@
    "sha256": "e8e6573d179c3d9a285411d61224708169ce95fbcd32bea60ca12e7b9bd23cc9"
   },
   {
-   "path": "operators/odakyu.json",
-   "operator": "odakyu",
-   "name": {
-    "en": "Odakyu Electric Railway",
-    "ja": "小田急電鉄"
-   },
-   "lines": 3,
-   "stations": 72,
-   "bytes": 47457,
-   "sha256": "1a99330d41e64ed153dd710663350a20aa729771bcd271acb4fdb14d35f6554b"
-  },
-  {
    "path": "operators/odakyu-hakone.json",
    "operator": "odakyu-hakone",
    "name": {
@@ -1351,6 +1339,18 @@
    "stations": 17,
    "bytes": 13672,
    "sha256": "1ec142004c892d70804c4030b4eab4f93d52377aa97869dafc3c14de4e145a60"
+  },
+  {
+   "path": "operators/odakyu.json",
+   "operator": "odakyu",
+   "name": {
+    "en": "Odakyu Electric Railway",
+    "ja": "小田急電鉄"
+   },
+   "lines": 3,
+   "stations": 72,
+   "bytes": 47457,
+   "sha256": "1a99330d41e64ed153dd710663350a20aa729771bcd271acb4fdb14d35f6554b"
   },
   {
    "path": "operators/oigawatetsudo.json",
@@ -1805,8 +1805,8 @@
    },
    "lines": 10,
    "stations": 181,
-   "bytes": 122357,
-   "sha256": "2c809740ee882815eeaf090fccc07122ebc81ec09849c5aaf22e1e4f4194192d"
+   "bytes": 122337,
+   "sha256": "09648adf797e19a7537c1cc0a6c1d5e10c3c95b0f26076d47a591b76a83695cd"
   },
   {
    "path": "operators/tokyo-monorail.json",
@@ -2134,8 +2134,8 @@
   },
   {
    "path": "lines_wikipedia.json",
-   "bytes": 769316,
-   "sha256": "782d62c90d1afad4fb760eea7a115347846b04dbd3142a7a732a20db3d567252"
+   "bytes": 764596,
+   "sha256": "27f9a11af4a2422252169eb1e3dfc748448237fb4005417adb21f51731b3d4fa"
   },
   {
    "path": "places.json",
@@ -2149,8 +2149,8 @@
   },
   {
    "path": "services.json",
-   "bytes": 46828,
-   "sha256": "b71cbce1244e3ccfcfd79bfd2b8225552d468b732b8f3bce7bfa94a444bfc62f"
+   "bytes": 19138,
+   "sha256": "98a99e13c963ec3cdc257f772236e3b492ac240564ab1bc632e1914c4c0213da"
   },
   {
    "path": "mascots.json",

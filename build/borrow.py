@@ -10,7 +10,33 @@ import csv
 import heapq
 from pathlib import Path
 
+import networkx as nx
+
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def routes_of(g):
+    """Ordered station runs between line ends and branch points."""
+    simple = nx.Graph(g)
+    ends = [n for n in simple.nodes if simple.degree(n) != 2]
+    seen, runs = set(), []
+    for start in ends or list(simple.nodes)[:1]:
+        for nxt in simple.neighbors(start):
+            if frozenset((start, nxt)) in seen:
+                continue
+            run, prev, cur = [start], start, nxt
+            seen.add(frozenset((start, nxt)))
+            while True:
+                run.append(cur)
+                if cur in ends or cur == start:
+                    break
+                step = [x for x in simple.neighbors(cur) if x != prev]
+                if not step:
+                    break
+                prev, cur = cur, step[0]
+                seen.add(frozenset((prev, cur)))
+            runs.append(run)
+    return runs
 
 
 def path(line, a, b):

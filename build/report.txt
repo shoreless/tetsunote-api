@@ -84,12 +84,6 @@ takao-cable.takao-kosaku (高尾登山電鉄 高尾鋼索線): no English name
 jr-east.chuo: borrowed 1 segment(s) 神田–東京 from jr-east.tohoku
 sangi-tetsudo.sangi: added hand-entered track 近鉄富田–大矢知 (2.71 km)
 42 of 255 series have no image
-services: svc.jr-east.yokosuka-sobu: served beyond its sections (not in the app): 佐倉 新小岩信号場
-services: svc.jr-east.joban-local: served beyond its sections (not in the app): 伊勢原 北千住
-services: svc.jr-east.utsunomiya: served beyond its sections (not in the app): 東京 熱海
-services: svc.jr-east.takasaki: served beyond its sections (not in the app): 東京 熱海
-services: svc.jr-east.musashino: served beyond its sections (not in the app): 与野 北小金 国立 馬橋 鶴見
-services: svc.tobu.spacia-x: no colour
 station numbers: A01 at 金沢駅 (北陸鉄道浅野川線) matched no line
 station numbers: C14 at 富山駅 (None) matched no line
 station numbers: C15 at 富山駅 (None) matched no line
@@ -370,3 +364,22 @@ place poppo-train-museum: no station within 3000 m
 place japan-heritage-yuzu-road-museum: no station within 3000 m
 place makiba-line: no station within 3000 m
 mascots: data/mascots.csv line 120 (animal.jr-hokkaido.rara): no station 新十津川 on jr-hokkaido
+services: ja:中央・総武緩行線 could not be fetched (429); its stops are the ones published before
+services: ja:横須賀・総武快速線 could not be fetched (429); its stops are the ones published before
+services: ja:常磐緩行線 could not be fetched (429); its stops are the ones published before
+services: svc.jr-east.utsunomiya: served beyond its sections (not in the app): 東京 熱海
+services: ja:高崎線 could not be fetched (429); its stops are the ones published before
+services: svc.jr-east.musashino: served beyond its sections (not in the app): 与野 北小金 国立 馬橋 鶴見
+services: ja:京葉線 could not be fetched (429); its stops are the ones published before
+services: ja:山形新幹線 could not be fetched (429); its stops are the ones published before
+services: ja:秋田新幹線 could not be fetched (429); its stops are the ones published before
+services: svc.tobu.spacia-x: no colour
+service lines: jr-east.chuo: kept 187.84 km its services don't run over
+service lines: jr-east.joban: kept 279.76 km its services don't run over
+service lines: jr-east.kawagoe: kept 14.64 km its services don't run over
+service lines: jr-east.musashino: dropped its leftover track at 与野 西浦和, every station a service's stop
+service lines: jr-east.sobu: kept 80.82 km its services don't run over
+service lines: jr-east.tohoku: kept 376.17 km its services don't run over
+service lines: jr-east.tokaido: dropped its leftover track at 品川 新橋, every station a service's stop
+service lines: jr-east.tokaido: dropped its leftover track at 武蔵小杉 鶴見, every station a service's stop
+service lines: Wikidata or Wikipedia could not be fetched (429); facts and articles come from legal lines of the same Wikidata item
