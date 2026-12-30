@@ -1,0 +1,21 @@
+line,wikipedia_ja,type,id,en,colour,stops,note
+jr-east.chuo-rapid,中央線快速,快速,rapid,Rapid,,,Weekdays it passes 高円寺 阿佐ヶ谷 西荻窪
+jr-east.chuo-rapid,,通勤快速,commuter-rapid,Commuter Rapid,,,
+jr-east.chuo-rapid,,中央特快,chuo-special-rapid,Chūō Special Rapid,,,
+jr-east.chuo-rapid,,青梅特快,ome-special-rapid,Ōme Special Rapid,,,On to 青梅線 at 立川
+jr-east.chuo-rapid,,通勤特快,commuter-special-rapid,Commuter Special Rapid,,,
+keio.inokashira,京王井の頭線,各駅停車,local,Local,707070,all,
+keio.inokashira,,急行,express,Express,,,
+odakyu.odawara,小田急小田原線,各駅停車,local,Local,707070,all,
+odakyu.odawara,,準急,semi-express,Semi Express,,,
+odakyu.odawara,,通勤準急,commuter-semi-express,Commuter Semi Express,,,
+odakyu.odawara,,急行,express,Express,,,
+odakyu.odawara,,通勤急行,commuter-express,Commuter Express,,,
+odakyu.odawara,,快速急行,rapid-express,Rapid Express,,,
+odakyu.enoshima,小田急江ノ島線,各駅停車,local,Local,707070,all,
+odakyu.enoshima,,急行,express,Express,,,
+odakyu.enoshima,,快速急行,rapid-express,Rapid Express,,,
+odakyu.tama,小田急多摩線,各駅停車,local,Local,707070,all,
+odakyu.tama,,急行,express,Express,D60000,all,The table leaves it out: it stops everywhere on 多摩線
+odakyu.tama,,通勤急行,commuter-express,Commuter Express,,,
+odakyu.tama,,快速急行,rapid-express,Rapid Express,,,

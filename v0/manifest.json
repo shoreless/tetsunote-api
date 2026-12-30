@@ -1,6 +1,6 @@
 {
  "version": 0,
- "revision": "d9a6d42f1c3a",
+ "revision": "1e0c92949cbf",
  "languages": [
   "en",
   "ja"
@@ -701,8 +701,8 @@
    },
    "lines": 75,
    "stations": 1960,
-   "bytes": 1409023,
-   "sha256": "fdb58bc7cc7e9c5e1af027102d0f689812412dbf87edd59fa28d78c395a21747"
+   "bytes": 1410427,
+   "sha256": "a555edb31bc5c0ca4066e93b2caa573e250502a98220159bb7fa3fe53910c44f"
   },
   {
    "path": "operators/jr-hokkaido.json",
@@ -857,8 +857,8 @@
    },
    "lines": 6,
    "stations": 74,
-   "bytes": 47631,
-   "sha256": "a637a12d16e4402d0efe61b246fb3ea5a00449697eb60ef374135b70e61315dc"
+   "bytes": 48073,
+   "sha256": "329acb1c8cc8150bba12c52f598f7414b28a17fca355342f2f90a28fcda2e0a1"
   },
   {
    "path": "operators/keisei.json",
@@ -1349,8 +1349,8 @@
    },
    "lines": 3,
    "stations": 72,
-   "bytes": 47457,
-   "sha256": "1a99330d41e64ed153dd710663350a20aa729771bcd271acb4fdb14d35f6554b"
+   "bytes": 50768,
+   "sha256": "a3e1dccd7f1c79b4c1188136e75c01f2888488f67200497af247096f853a3e4c"
   },
   {
    "path": "operators/oigawatetsudo.json",

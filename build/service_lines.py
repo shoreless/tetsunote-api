@@ -22,6 +22,7 @@ one people ride: 埼京線 is one line from 大崎 to 川越 with its own 渋谷
   ends up joining a line to itself is dropped.
 - Trains: data/line_series.csv rows that name the service.
 - Places, mascots and lore follow their stations and lines.
+- Train types (種別) from data/train_types.csv go on the lines as served (train_types.py).
 
 Other services (shinkansen, limited expresses) stay services, along the legal lines they run over.
 """
@@ -41,6 +42,7 @@ import borrow
 import facts
 import series as rolling_stock
 import services
+import train_types
 import wikipedia
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -431,6 +433,9 @@ def publish(legal_shards, header, legal_services, trains, report):
                 line[field] = copy.deepcopy(twin.get(field)) if twin else None
             if twin and twin["id"] in articles["lines"]:
                 found[line["id"]] = articles["lines"][twin["id"]]
+    published = {l["id"]: l["types"] for path in (OUT / "operators").glob("*.json")
+                 for l in json.loads(path.read_text(encoding="utf-8"))["lines"] if l.get("types")}
+    train_types.apply(shards, published, report)
     write_shards(shards, header, OUT / "operators")
     write_doc("services.json", doc)
 

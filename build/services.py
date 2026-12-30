@@ -53,7 +53,15 @@ def wikitext(title):
         return cached.read_text(encoding="utf-8")
     query = urllib.parse.urlencode({"action": "parse", "page": title, "prop": "wikitext", "format": "json", "redirects": 1})
     request = urllib.request.Request(f"https://ja.wikipedia.org/w/api.php?{query}", headers={"User-Agent": USER_AGENT})
-    text = json.load(urllib.request.urlopen(request, timeout=60))["parse"]["wikitext"]["*"]
+    try:
+        text = json.load(urllib.request.urlopen(request, timeout=60))["parse"]["wikitext"]["*"]
+    except urllib.error.HTTPError as e:
+        if e.code != 429:
+            raise
+        # The API is rate limited more often than the page itself; its raw text is the same wikitext.
+        raw = urllib.parse.urlencode({"title": title, "action": "raw"})
+        request = urllib.request.Request(f"https://ja.wikipedia.org/w/index.php?{raw}", headers={"User-Agent": USER_AGENT})
+        text = urllib.request.urlopen(request, timeout=60).read().decode("utf-8")
     cached.write_text(text, encoding="utf-8")
     time.sleep(1)
     return text
@@ -148,7 +156,14 @@ def build(shards, report, previous=None):
         return station_on(shards, line_id, name, where)
 
     rows = list(csv.DictReader((ROOT / "data" / "services.csv").open(encoding="utf-8")))
-    facts = wikidata([r["wikidata"] for r in rows])
+    try:
+        facts = wikidata([r["wikidata"] for r in rows])
+    except urllib.error.HTTPError as e:
+        if not previous:
+            raise
+        report.append(f"services: Wikidata could not be fetched ({e.code}); colours are the ones published before")
+        facts = {}
+    published_colour = {svc["id"]: svc["colour"] for svc in (previous or {}).get("services", [])}
     sections = {}
     for n, row in enumerate(csv.DictReader((ROOT / "data" / "service_sections.csv").open(encoding="utf-8")), start=2):
         sections.setdefault(row["service"], []).append((n, row))
@@ -206,7 +221,7 @@ def build(shards, report, previous=None):
             if beyond:
                 report.append(f"services: {row['id']}: served beyond its sections (not in the app): {' '.join(beyond)}")
         fact = facts.get(row["wikidata"], {})
-        colour = row["colour"] or fact.get("colour")
+        colour = row["colour"] or fact.get("colour") or (published_colour.get(row["id"]) or "").lstrip("#") or None
         if not colour:
             report.append(f"services: {row['id']}: no colour")
         services.append({
